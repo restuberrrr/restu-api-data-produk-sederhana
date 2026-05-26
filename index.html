@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Produk Client</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>Go REST API Client</p>
+        <h1>CRUD Data Produk</h1>
+      </header>
+      <form id="form">
+        <input type="hidden" id="id" />
+        <input id="name" required placeholder="Nama produk" />
+        <input id="category" required placeholder="Kategori" />
+        <input id="price" required type="number" min="0" placeholder="Harga" />
+        <input id="stock" required type="number" min="0" placeholder="Stok" />
+        <button>Simpan</button>
+      </form>
+      <section id="products"></section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
+
