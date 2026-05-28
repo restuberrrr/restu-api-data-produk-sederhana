@@ -1,6 +1,6 @@
 # API Data Produk Sederhana
 
-CRUD produk menggunakan Supabase REST API. Repository ini juga menyimpan versi latihan Go API lokal sebagai referensi backend.
+CRUD produk menggunakan Supabase REST API. Repository ini juga menyimpan versi latihan Go API lokal di folder `backend-go-reference` sebagai referensi backend.
 
 ## Cara Menjalankan
 
