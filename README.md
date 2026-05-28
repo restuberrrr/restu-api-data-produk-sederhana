@@ -1,15 +1,16 @@
 # API Data Produk Sederhana
 
-REST API CRUD produk menggunakan Go dan MySQL XAMPP.
+CRUD produk menggunakan Supabase REST API. Repository ini juga menyimpan versi latihan Go API lokal sebagai referensi backend.
 
 ## Cara Menjalankan
 
 ```bash
-C:\xampp\mysql\bin\mysql.exe -u root < database/schema.sql
-go run .
+python -m http.server 8015
 ```
 
-API berjalan di `http://127.0.0.1:8015`.
+Buka `http://127.0.0.1:8015`.
+
+Database cloud dibuat lewat SQL di repository portfolio utama: `supabase/schema.sql`.
 
 ## Endpoint
 
@@ -28,4 +29,3 @@ API berjalan di `http://127.0.0.1:8015`.
   "stock": 12
 }
 ```
-

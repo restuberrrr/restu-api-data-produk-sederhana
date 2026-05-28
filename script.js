@@ -1,10 +1,12 @@
-const api = 'http://127.0.0.1:8015/products';
+import { supabaseRequest } from './supabase.js';
+
+const table = 'portfolio_api_products';
 const ids = ['id', 'name', 'category', 'price', 'stock'];
 const el = Object.fromEntries(ids.map((id) => [id, document.querySelector(`#${id}`)]));
 let products = [];
 
 async function load() {
-  products = await (await fetch(api)).json();
+  products = await supabaseRequest(table);
   render();
 }
 
@@ -21,10 +23,10 @@ document.querySelector('#form').addEventListener('submit', async (event) => {
   const payload = Object.fromEntries(ids.filter((id) => id !== 'id').map((id) => [id, el[id].value]));
   payload.price = Number(payload.price);
   payload.stock = Number(payload.stock);
-  await fetch(el.id.value ? `${api}/${el.id.value}` : api, {
-    method: el.id.value ? 'PUT' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+  await supabaseRequest(table, {
+    method: el.id.value ? 'PATCH' : 'POST',
+    id: el.id.value || undefined,
+    body: payload,
   });
   event.target.reset();
   el.id.value = '';
@@ -36,11 +38,10 @@ document.querySelector('#products').addEventListener('click', async (event) => {
   if (!button) return;
   const product = products.find((item) => String(item.id) === button.dataset.id);
   if (button.dataset.action === 'delete') {
-    await fetch(`${api}/${button.dataset.id}`, { method: 'DELETE' });
+    await supabaseRequest(table, { method: 'DELETE', id: button.dataset.id });
     load();
   }
   if (button.dataset.action === 'edit' && product) ids.forEach((id) => (el[id].value = product[id] || ''));
 });
 
 load();
-
